@@ -1,16 +1,16 @@
-# NCL Fall Individual Game — Practice Toolkit
+# NCL Fall Individual Game Practice Toolkit
 
-Supporting scripts built and used while preparing for / competing in the
-National Cyber League (NCL) Fall Individual Game. These are general-purpose
+These are some supporting scripts I built and used while preparing for / competing in the
+National Cyber League (NCL) Fall Individual Game. These are general purpose
 practice tools for CTF-style challenges across log analysis, cryptography,
-network traffic (PCAP) triage, and web parameter fuzzing — **not** exploits
+network traffic (PCAP) triage, and web parameter fuzzing, **not** exploits
 against any specific target. Everything here is meant to be run against
 files/targets you own or are explicitly authorized to test (e.g., NCL's own
 challenge environment, or your own lab).
 
 ## Results
 
-- Placed in the **top 15%** nationally, NCL Fall Individual Game
+- Placed in the **top 25%** nationally, NCL Fall Individual Game Standard Bracket
 - **Full score** in the Digital Forensics category
 
 ## Repo layout
@@ -32,25 +32,25 @@ challenge environment, or your own lab).
 ## Why these scripts exist
 
 Log analysis and packet capture were my two weakest categories going into
-the season. Instead of relying on ad-hoc, in-the-moment searching during
+the season. Instead of relying on ad-hoc searching during
 timed challenges, I built small reusable tools/checklists for each category
 ahead of time so that during competition the work was mostly *adjusting
 filters* rather than *writing new logic under time pressure*.
 
-- **`log_parser.py`** — parses combined-format access logs into a structured
+- **`log_parser.py`** - parses combined-format access logs into a structured
   table and surfaces the things I always end up checking: top source IPs,
   status code breakdown, requests per minute (to catch bursts/brute force),
   and free-text/regex search across all fields.
-- **`crypto_toolkit.py`** — automates the "try the obvious things first" step
+- **`crypto_toolkit.py`** - automates the "try the obvious things first" step
   for unidentified ciphertext: Caesar/ROT brute force, single-byte XOR brute
   force (scored against English letter frequency), repeating-key XOR via a
   known-plaintext crib, and a small multi-layer decode chain (Base64 / Hex /
   ROT13) for stacked encodings.
-- **`pcap_triage.py`** — codifies my Wireshark "check this first" checklist
+- **`pcap_triage.py`** - codifies my Wireshark "check this first" checklist
   from the write-up: protocol hierarchy counts, top talkers, and pulling
-  transferred files out of HTTP streams — before doing any manual
-  packet-by-packet review.
-- **`param_fuzzer.py`** — a minimal command-line stand-in for the kind of
+  transferred files out of HTTP streams before doing any manual
+  packet review.
+- **`param_fuzzer.py`** - a minimal command-line stand-in for the kind of
   quick Burp Intruder sweep I'd run to see which values in a parameter shift
   the response status/length/content, for later manual review in Burp
   itself.
@@ -85,5 +85,5 @@ python web/param_fuzzer.py "https://target.example/login?user=FUZZ" wordlist.txt
 ## Disclaimer
 
 These tools are for use in authorized CTF/training environments (e.g., NCL,
-personal lab VMs) only. `param_fuzzer.py` in particular should never be
+personal lab VMs) only. `param_fuzzer.py` in particular should NOT be
 pointed at a system you don't have explicit permission to test.
